@@ -29,7 +29,7 @@
 
 | AI 对话（结构化流式回答） | 代码沙箱 & 随行智码 Agent |
 | :---: | :---: |
-| ![AI 对话](docs/screenshots/chat.png) | ![代码沙箱与智码 Agent](docs/screenshots/sandbox-agent.png) |
+| ![AI 对话](docs/screenshots/chat-v2.png) | ![代码沙箱与智码 Agent](docs/screenshots/sandbox-agent.png) |
 
 | 分屏做题与自动判题 | 错题与收藏复习中心 |
 | :---: | :---: |
