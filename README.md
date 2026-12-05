@@ -25,6 +25,16 @@
 - **知识图谱 & 学习路径**：D3 力导向图展示掌握度与前置依赖，结合 AI 生成个性化学习建议
 - **交流社区**：发帖、嵌套回复（支持 `@` 回复他人）、点赞与标签筛选
 
+## 界面预览
+
+| AI 对话（结构化流式回答） | 代码沙箱 & 随行智码 Agent |
+| :---: | :---: |
+| ![AI 对话](docs/screenshots/chat.png) | ![代码沙箱与智码 Agent](docs/screenshots/sandbox-agent.png) |
+
+| 分屏做题与自动判题 | 错题与收藏复习中心 |
+| :---: | :---: |
+| ![分屏做题与判题](docs/screenshots/judge.png) | ![错题与收藏复习中心](docs/screenshots/wrong-book.png) |
+
 ## 快速开始
 
 ### 1. 环境要求
