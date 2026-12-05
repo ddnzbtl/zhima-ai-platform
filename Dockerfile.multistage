@@ -1,0 +1,38 @@
+# 可选：多阶段构建（在内存充足、网络好的机器上使用）
+# 用法：docker build -f Dockerfile.multistage -t ai-project:1.0 .
+#
+# 这个文件把“编译”和“运行”放在同一次 docker build 里完成，
+# 更接近 CI 流水线；但需要拉取约 500MB 的 Maven 镜像，并在构建时占用较多内存。
+
+FROM maven:3.9-eclipse-temurin-17 AS build
+
+WORKDIR /build
+
+COPY pom.xml .
+COPY src ./src
+COPY frontend ./frontend
+
+RUN --mount=type=cache,target=/root/.m2 \
+    mvn -B -ntp -DskipTests package
+
+FROM eclipse-temurin:17-jre-alpine
+
+ENV TZ=Asia/Shanghai \
+    JAVA_OPTS="-Xms128m -Xmx384m"
+
+RUN apk add --no-cache tzdata \
+    && addgroup -S app \
+    && adduser -S app -G app
+
+WORKDIR /app
+
+COPY --from=build /build/target/AI-project-0.0.1-SNAPSHOT.jar app.jar
+
+RUN mkdir -p /tmp/sandbox \
+    && chown -R app:app /app /tmp/sandbox
+
+USER app
+
+EXPOSE 8080
+
+ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar /app/app.jar"]

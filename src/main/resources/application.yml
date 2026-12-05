@@ -1,0 +1,62 @@
+server:
+  port: ${SERVER_PORT:8083}
+
+spring:
+  application:
+    name: AI-project
+  config:
+    import: optional:file:.env[.properties]
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 50MB
+      enabled: true
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/ai_project?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DB_USERNAME:}
+    password: ${DB_PASSWORD:}
+  ai:
+    openai:
+      base-url: ${AI_BASE_URL:https://api.deepseek.com}
+      api-key: ${AI_API_KEY:not-configured}
+      chat:
+        options:
+          model: ${AI_MODEL:deepseek-flash}
+          max-tokens: ${AI_MAX_TOKENS:1024}
+
+# JWT配置
+jwt:
+  secret: ${JWT_SECRET:}
+  expiration: ${JWT_EXPIRATION:86400000}
+
+# 跨域来源（逗号分隔）
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:8080,http://127.0.0.1:8080}
+  judge:
+    mode: ${JUDGE_MODE:local}
+    docker-memory: ${JUDGE_DOCKER_MEMORY:256m}
+    docker-cpus: ${JUDGE_DOCKER_CPUS:0.5}
+    docker-pids: ${JUDGE_DOCKER_PIDS:64}
+    java-image: ${JUDGE_JAVA_IMAGE:docker.m.daocloud.io/library/eclipse-temurin:17-jdk-alpine}
+    python-image: ${JUDGE_PYTHON_IMAGE:docker.m.daocloud.io/library/python:3.11-slim}
+    node-image: ${JUDGE_NODE_IMAGE:node:20-alpine}
+    gcc-image: ${JUDGE_GCC_IMAGE:gcc:13}
+    go-image: ${JUDGE_GO_IMAGE:golang:1.22-alpine}
+
+# MyBatis-Plus配置
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  global-config:
+    db-config:
+      logic-delete-field: isDeleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+logging:
+  level:
+    org.springframework.ai.chat.client.advisor: info
+    com.zhima: info

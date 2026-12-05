@@ -1,0 +1,21 @@
+# 构建上下文里不需要的东西，传得越少构建越快
+target/*
+# 运行镜像需要这个 jar，所以单独放行
+!target/AI-project-0.0.1-SNAPSHOT.jar
+
+.git/
+.gitignore
+.idea/
+*.iml
+.vscode/
+.arts/
+.codeartsdoer/
+*.log
+logs/
+.env
+README.md
+DEPLOY.md
+compose.yaml
+deploy/
+Dockerfile.multistage
+*.zip

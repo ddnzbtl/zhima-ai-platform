@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智码 · AI 编程学习平台</title>
+    <link rel="stylesheet" href="./style.css?v=20261205_37">
+    <link rel="stylesheet" href="./auth.css?v=20261205_52">
+    <link rel="stylesheet" href="./dashboard.css?v=20261205_59">
+    <!-- ECharts -->
+    <script src="./vendor/echarts.min.js"></script>
+    <!-- CodeMirror CSS -->
+    <link rel="stylesheet" href="codemirror/lib/codemirror.min.css">
+    <link rel="stylesheet" href="codemirror/lib/dracula.min.css?v=20261205_4">
+    <link rel="stylesheet" href="codemirror/addon/hint/show-hint.min.css">
+</head>
+<body>
+    <!-- Background -->
+    <div class="bg-gradient"></div>
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+        <!-- ==================== Auth Page ==================== -->
+    <div id="auth-page">
+        <div class="auth-split">
+            <div class="auth-hero">
+                <div class="auth-hero-bg">
+                    <div class="auth-hero-shape shape-1"></div>
+                    <div class="auth-hero-shape shape-2"></div>
+                    <div class="auth-hero-shape shape-3"></div>
+                </div>
+                <div class="auth-hero-content">
+                    <div class="auth-logo">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <rect width="48" height="48" rx="12" fill="rgba(255,255,255,0.15)"/>
+                            <path d="M14 16L24 12L34 16V24C34 32 24 36 24 36C24 36 14 32 14 24V16Z" fill="white" opacity="0.9"/>
+                            <path d="M20 21L24 24L30 18" stroke="#6366f1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="24" cy="24" r="3" fill="#8b5cf6"/>
+                        </svg>
+                    </div>
+                    <h1 class="auth-hero-title">智码 · AI 编程学习平台</h1>
+                    <p class="auth-hero-desc">从语法入门到算法进阶，一站式 AI 陪练与在线实训</p>
+                    <div class="auth-hero-features">
+                        <div class="hero-feature-item">
+                            <span class="hero-feature-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                            </span>
+                            <span>AI 对话 · 编程难题随时解答</span>
+                        </div>
+                        <div class="hero-feature-item">
+                            <span class="hero-feature-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                            </span>
+                            <span>在线沙箱 · 代码即写即运行</span>
+                        </div>
+                        <div class="hero-feature-item">
+                            <span class="hero-feature-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                            </span>
+                            <span>智能题库 · 力扣风格刷题体验</span>
+                        </div>
+                        <div class="hero-feature-item">
+                            <span class="hero-feature-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                            </span>
+                            <span>知识图谱 · 系统化学习路径</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="auth-form-panel">
+                <div class="auth-form-wrapper">
+                    <div class="auth-welcome">
+                        <h2 class="auth-welcome-title">欢迎使用智码</h2>
+                        <p class="auth-welcome-sub">登录或创建账号，开启 AI 编程实训</p>
+                    </div>
+                    <div class="auth-tabs">
+                        <button id="tab-login-btn" class="active">登录</button>
+                        <button id="tab-register-btn">注册</button>
+                    </div>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                用户名
+                            </label>
+                            <input type="text" id="login-username" placeholder="请输入用户名" required autocomplete="username">
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                密码
+                            </label>
+                            <div class="auth-pwd-wrap">
+                                <input type="password" id="login-password" placeholder="请输入密码" required autocomplete="current-password">
+                                <button type="button" class="auth-pwd-toggle" onclick="toggleAuthPwd(this)" aria-label="显示或隐藏密码" title="显示/隐藏密码">
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <p class="error-msg" id="login-error"></p>
+                        <button type="submit" class="btn btn-auth-submit">登 录</button>
+                    </form>
+                    <form id="register-form" class="hidden">
+                        <div class="form-group">
+                            <label>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                用户名
+                            </label>
+                            <input type="text" id="reg-username" placeholder="请输入用户名" required autocomplete="username">
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                密码
+                            </label>
+                            <div class="auth-pwd-wrap">
+                                <input type="password" id="reg-password" placeholder="请输入密码（至少6位）" required autocomplete="new-password">
+                                <button type="button" class="auth-pwd-toggle" onclick="toggleAuthPwd(this)" aria-label="显示或隐藏密码" title="显示/隐藏密码">
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                                邮箱
+                            </label>
+                            <input type="email" id="reg-email" placeholder="请输入邮箱（可选）">
+                        </div>
+                        <p class="error-msg" id="register-error"></p>
+                        <button type="submit" class="btn btn-auth-submit">注 册</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- ==================== Dashboard ==================== -->
+    <div id="dashboard-page" class="hidden">
+        <header class="topbar">
+            <div class="brand">🎓 智码 · AI 编程学习平台</div>
+            <div class="user-info">
+                <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme()" title="切换黑夜/白天模式" aria-label="切换主题">
+                    <svg id="theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    <svg id="theme-icon-sun" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                </button>
+                <button type="button" class="user-profile-trigger" onclick="openProfileModal()" title="打开个人中心">
+                    <span class="user-avatar-dot" id="header-avatar-initial">U</span>
+                    <span id="display-username" style="font-weight:600;color:#0f172a;"></span>
+                    <span id="header-role-tag" class="header-role-tag">学生</span>
+                </button>
+                <button class="btn-logout-ghost" onclick="logout()" title="退出当前账号">退出</button>
+            </div>
+        </header>
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="nav-group-label">实训</div>
+                <div class="nav-item active" data-tab="chat-tab" title="AI 对话">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg></span><span>AI 对话</span>
+                </div>
+                <div class="nav-item" data-tab="sandbox-tab" title="代码沙箱">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><span>代码沙箱</span>
+                </div>
+                <div class="nav-divider"></div>
+                <div class="nav-group-label">刷题</div>
+                <div class="nav-item" data-tab="question-tab" title="编程题库">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg></span><span>编程题库</span>
+                </div>
+                <div class="nav-item" data-tab="favorite-tab" title="错题本/收藏">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></span><span>错题本/收藏</span>
+                </div>
+                <div class="nav-item" data-tab="progress-tab" title="学习进度">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span><span>学习进度</span>
+                </div>
+                <div class="nav-divider"></div>
+                <div class="nav-group-label">探索</div>
+                <div class="nav-item" data-tab="knowledge-tab" title="知识图谱">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M10.8 7.2 6.2 16.8"/><path d="M13.2 7.2 17.8 16.8"/><path d="M7.5 19h9"/></svg></span><span>知识图谱</span>
+                </div>
+                <div class="nav-item" data-tab="learning-path-tab" title="学习路径">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg></span><span>学习路径</span>
+                </div>
+                <div class="nav-item" data-tab="community-tab" title="交流社区">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><span>交流社区</span>
+                </div>
+                <!-- 教师/管理员专属 -->
+                <div class="nav-divider admin-only" style="display:none;"></div>
+                <div class="nav-item admin-only" data-tab="admin-question-tab" title="题库管理" style="display:none;">
+                    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span><span>题库管理</span>
+                </div>
+            </aside>
+            <div class="content-area">
+                <!-- Chat Tab -->
+                <div id="chat-tab" class="tab-content active">
+                    <div class="chat-container">
+                        <div class="session-list" id="session-list">
+                            <button class="new-session-btn" onclick="createNewSession()">+ 新对话</button>
+                            <button class="new-session-btn" style="background:#f8fafc;color:#475569;border:1px solid #e2e8f0;" onclick="openChatHistoryModal()">🕒 历史对话</button>
+                        </div>
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="welcome-placeholder">
+                                <div class="icon">👋</div>
+                                <p>你好！我是AI学习助手<br>有什么编程问题都可以问我！</p>
+                            </div>
+                        </div>
+                        <div class="chat-input-area">
+                            <textarea id="chat-input" placeholder="输入你的编程问题…（Enter 发送，Shift + Enter 换行）" rows="2" onkeydown="handleChatKey(event)"></textarea>
+                            <button class="btn btn-primary" id="send-btn" onclick="sendMessage()" style="min-width:80px;">发送</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sandbox Tab -->
+                <div id="sandbox-tab" class="tab-content">
+                    <div class="sandbox-grid">
+                        <div class="sandbox-left">
+                            <div class="panel sandbox-editor-panel" id="file-drop-zone">
+                                <div class="sandbox-header-bar">
+                                    <h3>⚡ 代码编辑器</h3>
+                                    <div class="sandbox-controls">
+                                        <select id="code-language" onchange="updateCodePlaceholder()">
+                                            <option value="python">Python</option>
+                                            <option value="java">Java</option>
+                                            <option value="javascript">JavaScript</option>
+                                            <option value="typescript">TypeScript</option>
+                                            <option value="cpp">C++</option>
+                                            <option value="c">C</option>
+                                            <option value="go">Go</option>
+                                            <option value="rust">Rust</option>
+                                        </select>
+                                        <select id="code-timeout">
+                                            <option value="5">5秒超时</option>
+                                            <option value="10">10秒超时</option>
+                                            <option value="20">20秒超时</option>
+                                        </select>
+                                        <button type="button" class="btn btn-outline btn-sm" onclick="openCodeHistoryModal()">🕒 运行历史</button>
+                                        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('file-input').click()">📁 导入文件</button>
+                                        <button type="button" class="btn btn-success btn-sm" onclick="executeCode()">▶ 运行</button>
+                                    </div>
+                                </div>
+                                <div class="sandbox-editor-wrap">
+                                    <textarea id="code-editor" placeholder="在这里编写代码..." class="code-textarea"></textarea>
+                                </div>
+                                <div id="sandbox-terminal-resizer" class="sandbox-resizer" title="按住上下拖动调整终端高度"></div>
+                                <div class="sandbox-terminal" id="sandbox-terminal">
+                                    <div class="sandbox-terminal-head">
+                                        <span>📤 运行输出</span>
+                                        <button type="button" class="sandbox-terminal-clear" onclick="document.getElementById('code-output').textContent='等待运行...'">清空</button>
+                                    </div>
+                                    <div class="output-area" id="code-output">等待运行...</div>
+                                </div>
+                                <input type="file" id="file-input" style="display:none" onchange="handleFileUpload(this.files)" multiple accept=".py,.java,.js,.ts,.cpp,.c,.go,.rs,.txt">
+                                <div class="sandbox-footer-bar">
+                                    <span>💡 支持 <code>Tab</code> 快捷补全（如 <code>sout</code> / <code>psvm</code> / <code>fori</code>），或拖拽代码文件到此处导入</span>
+                                    <span id="upload-result" style="color:#4f46e5;"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="sandbox-col-resizer" class="sandbox-col-resizer" title="按住左右拖动调整面板宽度"></div>
+                        <div class="sandbox-right">
+                            <div class="panel">
+                                <div class="sandbox-panel-head">
+                                    <h3>🔍 AI 代码分析</h3>
+                                    <div class="sandbox-controls">
+                                        <button type="button" class="btn btn-outline btn-sm" onclick="analyzeCode('explain')">📖 解释</button>
+                                        <button type="button" class="btn btn-outline btn-sm" onclick="analyzeCode('optimize')">💡 诊断与优化</button>
+                                    </div>
+                                </div>
+                                <div class="output-area" id="analysis-result">等待分析...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat History Modal -->
+                <div id="chat-history-modal" class="modal-overlay hidden">
+                    <div class="modal-content" style="max-width:640px;max-height:82vh;display:flex;flex-direction:column;padding:24px;">
+                        <button class="modal-close" onclick="closeChatHistoryModal()">✕</button>
+                        <h3 style="margin:0 0 14px;color:#0f172a;">💬 历史 AI 对话</h3>
+                        <div id="chat-history-list" style="flex:1;overflow-y:auto;overflow-x:hidden;">
+                            <div style="text-align:center;color:#94a3b8;padding:40px;">加载中...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code Execution History Modal -->
+                <div id="code-history-modal" class="modal-overlay hidden">
+                    <div class="modal-content" style="max-width:780px;max-height:82vh;display:flex;flex-direction:column;padding:24px;">
+                        <button class="modal-close" onclick="closeCodeHistoryModal()">✕</button>
+                        <h3 style="margin:0 0 14px;color:#0f172a;">⚡ 代码执行历史</h3>
+                        <div style="flex:1;overflow-y:auto;overflow-x:hidden;">
+                            <table class="history-table">
+                                <thead><tr><th>语言</th><th>状态</th><th>输出</th><th>耗时</th><th>时间</th></tr></thead>
+                                <tbody id="history-tbody"><tr><td colspan="5" style="text-align:center;color:#94a3b8;">加载中...</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== Question Tab ==================== -->
+                <div id="question-tab" class="tab-content">
+                    <!-- 操作栏 -->
+                    <div class="panel" style="margin-bottom:16px;">
+                        <div class="question-toolbar">
+                            <div class="toolbar-left">
+                                <input type="text" id="question-search" placeholder="搜索标题、标签..." onkeyup="searchQuestions()">
+                                <select id="question-difficulty" onchange="searchQuestions()">
+                                    <option value="">难度</option>
+                                    <option value="EASY">简单</option>
+                                    <option value="MEDIUM">中等</option>
+                                    <option value="HARD">困难</option>
+                                </select>
+                                <select id="question-category" onchange="searchQuestions()">
+                                    <option value="">分类</option>
+                                    <option value="数组">数组</option>
+                                    <option value="字符串">字符串</option>
+                                    <option value="动态规划">动态规划</option>
+                                    <option value="链表">链表</option>
+                                    <option value="栈">栈</option>
+                                    <option value="树">树</option>
+                                </select>
+                                <select id="question-problem-type" onchange="searchQuestions()" style="display:none;">
+                                    <option value="">全部题型</option>
+                                    <option value="CODE_COMPLETION">补全代码</option>
+                                    <option value="OUTPUT_PREDICTION">输出预测</option>
+                                    <option value="DEBUG">调试找错</option>
+                                    <option value="FILL_BLANK">填空题</option>
+                                </select>
+                            </div>
+                            <div class="toolbar-right" style="display:flex;align-items:center;gap:12px;">
+                                <span id="question-count" class="question-count-label"></span>
+                                <button type="button" class="btn btn-outline btn-sm" onclick="openSubmissionHistoryModal()">📝 提交记录</button>
+                            </div>
+                        </div>
+                        <!-- 题目列表表头 -->
+                        <div class="question-list-header">
+                            <span class="col-status"></span>
+                            <span class="col-title">题目</span>
+                            <span class="col-difficulty">难度</span>
+                            <span class="col-passrate">通过率</span>
+                            <span class="col-type">题型</span>
+                        </div>
+                        <div id="question-list" class="question-list-body">
+                                    <div style="text-align:center;color:#94a3b8;padding:60px;">加载题目中...</div>
+                        </div>
+                    </div>
+
+                    <!-- Question Detail Modal (LeetCode 风格) -->
+                    <div id="question-detail-modal" class="modal-overlay hidden">
+                        <div class="modal-content question-detail" style="width:92vw;max-width:1240px;height:86vh;display:flex;flex-direction:column;padding:0;overflow:hidden;border-radius:16px;">
+                            <div class="detail-header" style="display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid #e2e8f0;flex-shrink:0;">
+                                <div>
+                                    <h3 id="detail-title" style="color:#0f172a;margin:0;font-size:18px;font-weight:700;"></h3>
+                                    <div id="detail-meta" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:12px;align-items:center;"></div>
+                                </div>
+                                <button class="modal-close" onclick="closeQuestionDetail()" style="position:static;">✕</button>
+                            </div>
+                            <div style="display:flex;flex:1;overflow:hidden;">
+                                <!-- 左侧：题目描述 -->
+                                <div class="detail-left-pane" style="flex:1;overflow-y:auto;padding:22px 24px;border-right:1px solid #e2e8f0;">
+                                    <div id="detail-desc" class="detail-desc-body"></div>
+                                    <div id="detail-testcases" style="margin-bottom:18px;display:none;">
+                                        <h4 style="color:#334155;font-size:13.5px;font-weight:700;margin:0 0 10px 0;">📋 测试用例</h4>
+                                        <div id="detail-testcases-list"></div>
+                                    </div>
+                                    <div id="detail-hints-section" style="margin-bottom:16px;display:none;">
+                                        <h4 style="color:#334155;font-size:13.5px;font-weight:700;margin:0 0 10px 0;">💡 解题提示</h4>
+                                        <div id="detail-hints" style="color:#92400e;font-size:13px;line-height:1.65;padding:12px 14px;background:#fffbeb;border-radius:10px;border:1px solid #fde68a;"></div>
+                                    </div>
+                                </div>
+                                <!-- 右侧：代码编辑 + 结果 -->
+                                <div style="flex:1.1;display:flex;flex-direction:column;min-width:0;">
+                                    <div class="detail-editor-toolbar">
+                                        <div class="detail-toolbar-group">
+                                            <select id="detail-language" class="detail-lang-select">
+                                                <option value="java">Java</option>
+                                                <option value="python">Python</option>
+                                                <option value="javascript">JavaScript</option>
+                                                <option value="cpp">C++</option>
+                                                <option value="c">C</option>
+                                            </select>
+                                            <button class="btn btn-outline btn-sm detail-tool-btn" id="btn-fav" onclick="toggleFavorite()">⭐ 收藏</button>
+                                            <button class="btn btn-outline btn-sm detail-tool-btn" id="btn-wrong" onclick="toggleWrong()">❌ 错题</button>
+                                        </div>
+                                        <div class="detail-toolbar-group">
+                                            <button class="btn btn-outline btn-sm detail-tool-btn" onclick="runSampleTest()">▶ 自测</button>
+                                            <button class="btn btn-success btn-sm detail-tool-btn" onclick="submitCode()">🚀 提交</button>
+                                        </div>
+                                    </div>
+                                    <div style="flex:1;overflow:hidden;">
+                                        <textarea id="detail-code-editor" style="width:100%;height:100%;padding:16px;border:none;font-family:'JetBrains Mono','Consolas',monospace;font-size:13px;background:#1e293b;color:#e2e8f0;resize:none;outline:none;"></textarea>
+                                    </div>
+                                    <!-- 提交结果区域 -->
+                                    <div id="submit-result" style="display:none;border-top:1px solid #e2e8f0;max-height:200px;overflow-y:auto;flex-shrink:0;">
+                                        <div style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f1f5f9;">
+                                            <span id="submit-status-text" style="font-size:14px;font-weight:600;"></span>
+                                            <span id="submit-time-text" style="font-size:12px;color:#94a3b8;"></span>
+                                        </div>
+                                        <div id="submit-detail" style="padding:12px 16px;font-size:13px;font-family:monospace;white-space:pre-wrap;line-height:1.6;color:#334155;"></div>
+                                    </div>
+                                    <div id="answer-section" style="display:none;border-top:1px solid #e2e8f0;flex-shrink:0;">
+                                        <div style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;" onclick="toggleAnswerSection()">
+                                            <h4 style="color:#475569;margin:0;font-size:14px;">📖 参考答案</h4>
+                                            <span id="answer-toggle-icon" style="color:#94a3b8;">▼</span>
+                                        </div>
+                                        <div id="answer-code-content" style="padding:0 16px 16px;display:none;">
+                                            <pre id="answer-code" style="background:#1e293b;padding:14px;border-radius:8px;color:#e2e8f0;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-all;max-height:300px;"></pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submission History Modal -->
+                <div id="submission-history-modal" class="modal-overlay hidden">
+                    <div class="modal-content" style="max-width:860px;max-height:82vh;display:flex;flex-direction:column;padding:24px;">
+                        <button class="modal-close" onclick="closeSubmissionHistoryModal()">✕</button>
+                        <h3 style="color:#0f172a;margin:0 0 14px;">📝 我的提交记录</h3>
+                        <div style="flex:1;overflow-y:auto;overflow-x:hidden;">
+                            <table class="history-table">
+                                <thead><tr><th>题目</th><th>语言</th><th>状态</th><th>得分</th><th>输出</th><th>耗时</th><th>时间</th></tr></thead>
+                                <tbody id="submission-tbody"><tr><td colspan="7" style="text-align:center;color:#94a3b8;">加载中...</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== Favorite Tab ==================== -->
+                <div id="favorite-tab" class="tab-content">
+                    <div class="panel" style="padding:22px 24px;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px;">
+                            <div>
+                                <h3 style="margin:0;color:#0f172a;font-size:17px;font-weight:700;">📌 错题与收藏复习中心</h3>
+                                <p style="margin:4px 0 0;font-size:12.5px;color:#64748b;">集中复盘重点收藏与未通过的题目，支持随时重练</p>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-outline" onclick="loadFavorites()">🔄 刷新</button>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid #e2e8f0;">
+                            <div class="fav-segmented">
+                                <button class="fav-seg-btn active" onclick="switchFavTab('favorites')" id="fav-fav-tab">⭐ 我的收藏 <span class="fav-seg-count" id="fav-fav-count">0</span></button>
+                                <button class="fav-seg-btn" onclick="switchFavTab('wrong')" id="fav-wrong-tab">错题本 <span class="fav-seg-count" id="fav-wrong-count">0</span></button>
+                            </div>
+                            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                                <input type="text" id="fav-search" placeholder="搜索题目标题..." oninput="renderFilteredFavorites()" style="padding:7px 12px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:13px;outline:none;width:180px;">
+                                <select id="fav-difficulty" onchange="renderFilteredFavorites()" style="padding:7px 10px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:13px;background:#fff;color:#334155;">
+                                    <option value="">全部难度</option>
+                                    <option value="EASY">简单</option>
+                                    <option value="MEDIUM">中等</option>
+                                    <option value="HARD">困难</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div id="fav-list" style="max-height:calc(100vh - 280px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;">
+                            <div style="text-align:center;color:#94a3b8;padding:40px;">加载中...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== Knowledge Graph Tab ==================== -->
+                <div id="knowledge-tab" class="tab-content">
+                    <div class="knowledge-layout">
+                        <!-- 左侧面板 -->
+                        <div class="knowledge-left">
+                            <!-- 图谱可视化 -->
+                            <div class="panel" style="flex:1;">
+                                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+                                    <h3 style="color:#0f172a;margin:0;">🖥️ 编程知识图谱</h3>
+                                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                                        <input type="text" id="graph-search" placeholder="🔍 搜索知识点..." style="padding:4px 10px;border-radius:6px;border:1px solid #e2e8f0;background:#ffffff;color:#0f172a;font-size:13px;width:160px;outline:none;" oninput="searchGraphNodes(this.value)">
+                                        <button class="btn btn-sm btn-outline" onclick="loadKnowledgeGraph()">🔄 刷新</button>
+                                        <button class="btn btn-sm btn-outline" onclick="findPathInGraph()">🛤️ 查找路径</button>
+                                        <button class="btn btn-sm btn-success" onclick="showAddNodeModal()">➕ 添加节点</button>
+                                        <button class="btn btn-sm btn-outline" onclick="showManagePanel()">⚙️ 管理</button>
+                                    </div>
+                                </div>
+                                <!-- Graph Toolbar -->
+                                <div class="graph-toolbar">
+                                    <button class="btn btn-sm btn-primary" id="btn-graph-mode" onclick="toggleGraphLayoutMode()">🕸️ 切换力导向图</button>
+                                    <button class="btn btn-sm btn-outline" onclick="fitCurrentGraphView()">🎯 居中适应</button>
+                                    <button class="btn btn-sm btn-outline" onclick="exportGraphAsPng()">📷 导出图片</button>
+                                </div>
+                                <!-- Graph Stats Bar -->
+                                <div id="graph-stats-bar" class="graph-stats-bar">
+                                    <span>📊 统计</span>
+                                    <span id="stat-nodes">节点: 0</span>
+                                    <span id="stat-relations">关系: 0</span>
+                                    <span id="stat-categories">分类: 0</span>
+                                    <span id="stat-mastery-progress">已掌握: 0/0</span>
+                                </div>
+                                <!-- Category Legend (populated by JS) -->
+                                <div id="category-legend" class="category-legend"></div>
+                                <!-- Relation Type Legend -->
+                                <div class="graph-legend">
+                                    <span style="display:flex;align-items:center;gap:4px;cursor:pointer;" onclick="toggleRelationType('PREREQUISITE')">
+                                        <span class="legend-dot" style="background:#6366f1;"></span>前置依赖
+                                    </span>
+                                    <span style="display:flex;align-items:center;gap:4px;cursor:pointer;" onclick="toggleRelationType('PARENT')">
+                                        <span class="legend-dot" style="background:#f59e0b;"></span>包含
+                                    </span>
+                                    <span style="display:flex;align-items:center;gap:4px;cursor:pointer;" onclick="toggleRelationType('RELATED')">
+                                        <span class="legend-dot" style="background:#10b981;"></span>关联
+                                    </span>
+                                    <span style="display:flex;align-items:center;gap:4px;color:#94a3b8;font-size:12px;margin-left:auto;" id="graph-stats">节点 0 · 关系 0</span>
+                                </div>
+                                <div id="knowledge-graph" class="knowledge-graph-container">
+                                    <div style="text-align:center;color:#94a3b8;padding:80px 20px;">
+                                        <div style="font-size:48px;margin-bottom:16px;">🗺️</div>
+                                        <p>加载知识图谱中...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 右侧面板 -->
+                        <div class="knowledge-right">
+                            <!-- 薄弱点分析 -->
+                            <div class="panel">
+                                <h3 style="color:#0f172a;margin-bottom:16px;">⚠️ 薄弱点分析</h3>
+                                <div id="weakness-panel">
+                                    <div style="text-align:center;color:#94a3b8;padding:40px;">
+                                        <div style="font-size:36px;margin-bottom:12px;">📊</div>
+                                        <p>加载分析数据...</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- 知识点详情 -->
+                            <div class="panel" style="margin-top:16px;">
+                                <h3 style="color:#0f172a;margin-bottom:12px;">📌 节点详情
+                                    <span style="font-size:12px;font-weight:normal;color:#94a3b8;margin-left:8px;" id="node-detail-relations"></span>
+                                </h3>
+                                <div id="node-detail" style="color:#64748b;font-size:14px;min-height:150px;">
+                                    <div style="text-align:center;padding:40px;">
+                                        <p>点击图谱中的节点查看详情</p>
+                                        <p style="font-size:12px;margin-top:8px;">💡 从一个节点拖拽到另一个可创建关系</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== Learning Path Tab ==================== -->
+                <div id="learning-path-tab" class="tab-content">
+                    <!-- 顶部紧凑总览条（整合掌握度 + 建议 + 图例） -->
+                    <div class="panel" style="padding:18px 24px;margin-bottom:16px;">
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+                            <div style="display:flex;align-items:center;gap:16px;min-width:240px;">
+                                <div style="font-size:28px;font-weight:700;color:#6366f1;line-height:1;" id="lp-mastery-pct">0.0%</div>
+                                <div style="flex:1;min-width:160px;">
+                                    <div style="display:flex;justify-content:space-between;font-size:12px;color:#475569;margin-bottom:5px;">
+                                        <span style="font-weight:600;">综合掌握度</span>
+                                        <span id="lp-node-count" style="color:#64748b;">已完成 0 / 0 个知识点</span>
+                                    </div>
+                                    <div style="height:7px;background:#f1f5f9;border-radius:999px;overflow:hidden;">
+                                        <div id="lp-progress-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#6366f1,#8b5cf6);border-radius:999px;transition:width .6s ease;"></div>
+                                    </div>
+                                    <div id="lp-stage-count" style="font-size:11.5px;color:#94a3b8;margin-top:4px;">已完成 0 / 0 阶段</div>
+                                </div>
+                            </div>
+                            <div style="flex:1;min-width:240px;padding:10px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;font-size:13px;color:#475569;line-height:1.5;">
+                                <span style="font-weight:600;color:#4f46e5;">💡 学习建议：</span>
+                                <span id="lp-ai-suggestion">加载中...</span>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;color:#64748b;">
+                                <span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;margin-right:4px;"></span>已完成</span>
+                                <span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#6366f1;margin-right:4px;"></span>进行中</span>
+                                <span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#3b82f6;margin-right:4px;"></span>可学习</span>
+                                <span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#cbd5e1;margin-right:4px;"></span>未解锁</span>
+                                <button class="btn btn-sm btn-outline" onclick="loadLearningPath()">🔄 刷新</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 全宽路线图时间线 -->
+                    <div class="panel" style="padding:20px 24px;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+                            <h3 style="margin:0;">🗺️ 个性化学习路线图</h3>
+                            <button type="button" class="btn btn-sm btn-outline" id="lp-toggle-all-btn" onclick="toggleAllLpStages()">展开全部阶段</button>
+                        </div>
+                        <div id="learning-path-steps" style="min-height:320px;">
+                            <div style="text-align:center;padding:60px 20px;color:#94a3b8;">加载中...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== Community Tab ==================== -->
+                <div id="community-tab" class="tab-content">
+                    <div style="display:grid;grid-template-columns:1fr 290px;gap:20px;align-items:start;">
+                        <!-- Main -->
+                        <div style="display:flex;flex-direction:column;gap:14px;min-width:0;">
+                            <div class="panel" style="padding:14px 18px;margin-bottom:0;">
+                                <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                                    <input type="text" id="comm-search" placeholder="搜索帖子标题或内容..." style="flex:1;min-width:160px;padding:9px 14px;border:1.5px solid #e2e8f0;border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:all .2s;" onfocus="this.style.borderColor='#6366f1'" onblur="this.style.borderColor='#e2e8f0'" onkeyup="searchCommunityPosts()">
+                                    <button class="btn btn-sm btn-outline" onclick="searchCommunityPosts()">🔍 搜索</button>
+                                    <button class="btn btn-sm btn-outline" onclick="loadCommunityPosts()" title="刷新列表">🔄 刷新</button>
+                                    <button class="btn btn-sm btn-primary" style="width:auto;padding:9px 18px;" onclick="showCreatePost()">✍️ 发布帖子</button>
+                                </div>
+                                <div id="comm-active-filter" style="display:none;margin-top:10px;font-size:12.5px;color:#4f46e5;"></div>
+                            </div>
+                            <div id="community-post-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+                            <div id="comm-pagination" style="display:flex;justify-content:center;gap:8px;margin-top:8px;display:none;"></div>
+                        </div>
+                        <!-- Sidebar -->
+                        <div style="display:flex;flex-direction:column;gap:16px;">
+                            <div class="panel" style="padding:18px 20px;margin-bottom:0;">
+                                <h3 style="margin-bottom:12px;font-size:15px;">📊 社区统计</h3>
+                                <div id="comm-stats-content">
+                                    <div class="comm-stats-grid">
+                                        <div style="background:#f8fafc;border-radius:10px;padding:14px;text-align:center;">
+                                            <div style="font-size:24px;font-weight:700;color:#6366f1;" id="comm-stat-posts">0</div>
+                                            <div style="font-size:12px;color:#64748b;">帖子总数</div>
+                                        </div>
+                                        <div style="background:#f8fafc;border-radius:10px;padding:14px;text-align:center;">
+                                            <div style="font-size:24px;font-weight:700;color:#22c55e;" id="comm-stat-replies">0</div>
+                                            <div style="font-size:12px;color:#64748b;">回复总数</div>
+                                        </div>
+                                    </div>
+                                    <div style="margin-top:12px;padding:12px;background:#f8fafc;border-radius:10px;">
+                                        <div style="font-size:12px;color:#64748b;margin-bottom:6px;">社区活跃度</div>
+                                        <div style="height:6px;background:#e2e8f0;border-radius:3px;overflow:hidden;">
+                                            <div id="comm-activity-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#6366f1,#8b5cf6);border-radius:3px;transition:width .5s;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="panel" style="padding:18px 20px;margin-bottom:0;">
+                                <h3 style="margin-bottom:12px;font-size:15px;">🏷️ 热门标签</h3>
+                                <div id="comm-tags" style="display:flex;flex-wrap:wrap;gap:8px;">
+                                    <span style="font-size:13px;color:#94a3b8;">加载中...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Post Detail Modal -->
+                <div id="post-detail-modal" class="modal-overlay hidden">
+                    <div class="modal-content post-detail-modal">
+                        <button class="modal-close" onclick="closePostDetail()">✕</button>
+                        <div id="post-detail-content">
+                            <div style="text-align:center;padding:40px;color:#94a3b8;">加载中...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== Admin Question Management Tab ==================== -->
+                <div id="admin-question-tab" class="tab-content">
+                    <div class="panel">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+                            <h3 style="color:#334155;margin-bottom:16px;">⚙️ 题库管理</h3>
+                            <button class="btn btn-primary" onclick="showAddQuestionForm()">➕ 添加题目</button>
+                        </div>
+                        <div style="overflow-x:auto;">
+                            <table class="history-table" style="width:100%;">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>标题</th>
+                                        <th>难度</th>
+                                        <th>分类</th>
+                                        <th>题型</th>
+                                        <th>语言</th>
+                                        <th>通过率</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-question-tbody">
+                                    <tr><td colspan="8" style="text-align:center;color:#94a3b8;">加载中...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== Progress Tab ==================== -->
+                <div id="progress-tab" class="tab-content">
+                    <div class="panel" style="padding:22px 24px;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+                            <div>
+                                <h3 style="color:#0f172a;margin:0;font-size:17px;font-weight:700;">📊 学习进度统计</h3>
+                                <p style="margin:4px 0 0;font-size:12.5px;color:#64748b;">点击左侧任意知识分类，可直达题库对应分类练习</p>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-outline" onclick="loadProgress()">🔄 刷新数据</button>
+                        </div>
+                        <!-- 概览指标卡（4格紧凑白底） -->
+                        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px;">
+                            <div style="background:#ffffff;border:1px solid transparent;border-radius:12px;padding:16px 18px;box-shadow:0 1px 3px rgba(15,23,42,.06),0 0 0 1px rgba(15,23,42,.06);">
+                                <div style="display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:#64748b;">
+                                    <span>总提交次数</span>
+                                    <span style="width:8px;height:8px;border-radius:50%;background:#6366f1;"></span>
+                                </div>
+                                <div style="font-size:26px;font-weight:700;color:#0f172a;margin-top:8px;font-variant-numeric:tabular-nums;" id="stat-total">0</div>
+                            </div>
+                            <div style="background:#ffffff;border:1px solid transparent;border-radius:12px;padding:16px 18px;box-shadow:0 1px 3px rgba(15,23,42,.06),0 0 0 1px rgba(15,23,42,.06);">
+                                <div style="display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:#64748b;">
+                                    <span>通过次数</span>
+                                    <span style="width:8px;height:8px;border-radius:50%;background:#22c55e;"></span>
+                                </div>
+                                <div style="font-size:26px;font-weight:700;color:#16a34a;margin-top:8px;font-variant-numeric:tabular-nums;" id="stat-correct">0</div>
+                            </div>
+                            <div style="background:#ffffff;border:1px solid transparent;border-radius:12px;padding:16px 18px;box-shadow:0 1px 3px rgba(15,23,42,.06),0 0 0 1px rgba(15,23,42,.06);">
+                                <div style="display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:#64748b;">
+                                    <span>提交通过率</span>
+                                    <span style="width:8px;height:8px;border-radius:50%;background:#3b82f6;"></span>
+                                </div>
+                                <div style="font-size:26px;font-weight:700;color:#2563eb;margin-top:8px;font-variant-numeric:tabular-nums;" id="stat-pass-rate">0%</div>
+                            </div>
+                            <div style="background:#ffffff;border:1px solid transparent;border-radius:12px;padding:16px 18px;box-shadow:0 1px 3px rgba(15,23,42,.06),0 0 0 1px rgba(15,23,42,.06);">
+                                <div style="display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:#64748b;">
+                                    <span>综合掌握度</span>
+                                    <span style="width:8px;height:8px;border-radius:50%;background:#f59e0b;"></span>
+                                </div>
+                                <div style="font-size:26px;font-weight:700;color:#d97706;margin-top:8px;font-variant-numeric:tabular-nums;" id="stat-mastery">0%</div>
+                            </div>
+                        </div>
+                        <!-- 下方一屏双栏：左分类掌握度 + 右7天趋势 -->
+                        <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:18px;align-items:stretch;">
+                            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;">
+                                <h4 style="color:#334155;margin:0 0 14px;font-size:14px;font-weight:600;">知识点掌握度</h4>
+                                <div id="category-bars" style="display:flex;flex-direction:column;gap:12px;flex:1;justify-content:center;"></div>
+                            </div>
+                            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;">
+                                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                                    <h4 style="color:#334155;margin:0;font-size:14px;font-weight:600;">最近7天提交趋势</h4>
+                                    <button type="button" id="progress-empty-cta" class="btn btn-sm btn-outline" style="display:none;padding:4px 10px;font-size:12px;" onclick="switchTab('question-tab')">去题库刷题 →</button>
+                                </div>
+                                <div id="trend-chart" style="width:100%;height:300px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Post Modal -->
+    <div id="create-post-modal" class="modal-overlay hidden">
+        <div class="modal-content" style="max-width:650px;">
+            <button class="modal-close" onclick="closeCreatePost()">✕</button>
+            <div style="margin-bottom:24px;">
+                <h3 style="color:#1e293b;margin:0;font-size:20px;font-weight:600;">✏️ 发布新帖</h3>
+                <p style="color:#64748b;font-size:13px;margin-top:6px;">分享你的想法，与社区交流学习</p>
+            </div>
+            <div class="form-group">
+                <label style="color:#475569;font-size:14px;margin-bottom:8px;display:block;font-weight:500;">帖子标题</label>
+                <input type="text" id="post-title" placeholder="请输入一个吸引人的标题..." style="width:100%;padding:12px 16px;border:1.5px solid #e2e8f0;border-radius:10px;background:#fff;color:#1e293b;font-size:15px;box-sizing:border-box;transition:all .3s;">
+            </div>
+            <div class="form-group" style="margin-top:16px;">
+                <label style="color:#475569;font-size:14px;margin-bottom:8px;display:block;font-weight:500;">帖子内容</label>
+                <textarea id="post-content" placeholder="详细描述你的问题或想法..." rows="6" style="width:100%;padding:12px 16px;border:1.5px solid #e2e8f0;border-radius:10px;background:#fff;color:#1e293b;font-size:15px;resize:vertical;box-sizing:border-box;line-height:1.6;transition:all .3s;"></textarea>
+            </div>
+            <div class="form-group" style="margin-top:16px;">
+                <label style="color:#475569;font-size:14px;margin-bottom:8px;display:block;font-weight:500;">添加标签</label>
+                <input type="text" id="post-tags" placeholder="例如: 数据结构,面试,求助" style="width:100%;padding:12px 16px;border:1.5px solid #e2e8f0;border-radius:10px;background:#fff;color:#1e293b;font-size:15px;box-sizing:border-box;transition:all .3s;">
+                <p style="color:#94a3b8;font-size:12px;margin-top:6px;">使用逗号分隔多个标签，方便他人快速找到你的帖子</p>
+            </div>
+            <p class="error-msg" id="post-error" style="display:none;margin-top:12px;"></p>
+            <div style="display:flex;gap:12px;margin-top:20px;">
+                <button class="btn btn-primary" onclick="submitPost()" style="flex:1;padding:12px 24px;font-size:15px;">🚀 发布帖子</button>
+                <button class="btn btn-outline" onclick="closeCreatePost()" style="flex:1;padding:12px 24px;font-size:15px;">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 知识图谱管理模态框 ==================== -->
+
+    <!-- 添加/编辑节点模态框 -->
+    <div id="node-modal" class="modal-overlay hidden">
+        <div class="modal-content" style="max-width:550px;">
+            <button class="modal-close" onclick="closeNodeModal()">✕</button>
+            <h3 id="node-modal-title" style="color:#0f172a;margin-bottom:20px;">📌 添加知识点节点</h3>
+            <div class="form-group">
+                <label>节点名称</label>
+                <input type="text" id="node-form-name" placeholder="例如: 二叉树遍历">
+            </div>
+            <div class="form-group">
+                <label>节点描述</label>
+                <textarea id="node-form-desc" placeholder="对该知识点的简要描述" rows="3"></textarea>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="form-group">
+                    <label>分类</label>
+                    <select id="node-form-category">
+                        <option value="basic">编程基础</option>
+                        <option value="structure">数据结构</option>
+                        <option value="algorithm">算法基础</option>
+                        <option value="sort">排序算法</option>
+                        <option value="search">搜索算法</option>
+                        <option value="advanced">高级算法</option>
+                        <option value="string">字符串</option>
+                        <option value="oop">面向对象</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>难度 (1-5)</label>
+                    <select id="node-form-difficulty">
+                        <option value="1">⭐ 1</option>
+                        <option value="2">⭐⭐ 2</option>
+                        <option value="3" selected>⭐⭐⭐ 3</option>
+                        <option value="4">⭐⭐⭐⭐ 4</option>
+                        <option value="5">⭐⭐⭐⭐⭐ 5</option>
+                    </select>
+                </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="form-group">
+                    <label>图标 (Emoji)</label>
+                    <input type="text" id="node-form-icon" placeholder="🔤">
+                </div>
+                <div class="form-group">
+                    <label>排序序号</label>
+                    <input type="number" id="node-form-sort" placeholder="1" min="1">
+                </div>
+            </div>
+            <input type="hidden" id="node-form-id" value="">
+            <p class="error-msg" id="node-form-error" style="display:none;"></p>
+            <div style="display:flex;gap:12px;margin-top:8px;">
+                <button class="btn btn-primary" onclick="submitNodeForm()">💾 保存</button>
+                <button class="btn btn-outline" onclick="closeNodeModal()">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 添加/编辑关系模态框 -->
+    <div id="relation-modal" class="modal-overlay hidden">
+        <div class="modal-content" style="max-width:550px;">
+            <button class="modal-close" onclick="closeRelationModal()">✕</button>
+            <h3 id="relation-modal-title" style="color:#0f172a;margin-bottom:20px;">🔗 添加知识点关系</h3>
+            <div class="form-group">
+                <label>源知识点</label>
+                <select id="relation-form-source"></select>
+            </div>
+            <div class="form-group">
+                <label>目标知识点</label>
+                <select id="relation-form-target"></select>
+            </div>
+            <div class="form-group">
+                <label>关系类型</label>
+                <select id="relation-form-type">
+                    <option value="PREREQUISITE">PREREQUISITE (前置依赖)</option>
+                    <option value="PARENT">PARENT (父子/包含)</option>
+                    <option value="RELATED">RELATED (关联)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>关系描述 (可选)</label>
+                <input type="text" id="relation-form-desc" placeholder="例如: 先学数组再学排序">
+            </div>
+            <input type="hidden" id="relation-form-id" value="">
+            <p class="error-msg" id="relation-form-error" style="display:none;"></p>
+            <div style="display:flex;gap:12px;margin-top:8px;">
+                <button class="btn btn-primary" onclick="submitRelationForm()">💾 保存</button>
+                <button class="btn btn-outline" onclick="closeRelationModal()">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 管理面板模态框 -->
+    <div id="manage-panel-modal" class="modal-overlay hidden">
+        <div class="modal-content" style="max-width:800px;">
+            <button class="modal-close" onclick="closeManagePanel()">✕</button>
+            <h3 style="color:#0f172a;margin-bottom:16px;">⚙️ 知识图谱管理</h3>
+            
+            <!-- 管理标签切换 -->
+            <div style="display:flex;gap:12px;margin-bottom:20px;">
+                <button class="history-subtab active" onclick="switchManageTab('nodes')" id="manage-nodes-tab">📌 节点管理</button>
+                <button class="history-subtab" onclick="switchManageTab('relations')" id="manage-relations-tab">🔗 关系管理</button>
+            </div>
+            
+            <!-- 节点管理 -->
+            <div id="manage-nodes-panel">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                    <span style="color:#475569;font-size:14px;">共 <span id="manage-node-count">0</span> 个节点</span>
+                    <button class="btn btn-sm btn-success" onclick="showAddNodeModal()">➕ 添加节点</button>
+                </div>
+                <div id="manage-node-list" style="max-height:400px;overflow-y:auto;overflow-x:hidden;">
+                    <div style="text-align:center;color:#94a3b8;padding:40px;">加载中...</div>
+                </div>
+            </div>
+
+            <!-- 关系管理 -->
+            <div id="manage-relations-panel" style="display:none;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                    <span style="color:#475569;font-size:14px;">共 <span id="manage-relation-count">0</span> 个关系</span>
+                    <button class="btn btn-sm btn-success" onclick="showAddRelationModal()">🔗 添加关系</button>
+                </div>
+                <div id="manage-relation-list" style="max-height:400px;overflow-y:auto;overflow-x:hidden;">
+                    <div style="text-align:center;color:#94a3b8;padding:40px;">加载中...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="create-relation-modal" class="modal-overlay hidden">
+        <div class="modal-content" style="max-width:500px;">
+            <button class="modal-close" onclick="closeCreateRelationModal()">✕</button>
+            <h3 style="color:#0f172a;margin-bottom:20px;">🔗 创建知识点关系</h3>
+            <div style="margin-bottom:16px;padding:12px;background:#f8fafc;border-radius:8px;">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+                    <span style="color:#475569;font-size:13px;">源节点:</span>
+                    <span id="cr-source-name" style="color:#6366f1;font-weight:600;"></span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <span style="color:#475569;font-size:13px;">目标节点:</span>
+                    <span id="cr-target-name" style="color:#f59e0b;font-weight:600;"></span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>关系类型</label>
+                <select id="cr-relation-type">
+                    <option value="PREREQUISITE">PREREQUISITE (前置依赖)</option>
+                    <option value="PARENT">PARENT (父子/包含)</option>
+                    <option value="RELATED">RELATED (关联)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>关系描述 (可选)</label>
+                <textarea id="cr-relation-desc" placeholder="例如: 先学数组再学排序" rows="2"></textarea>
+            </div>
+            <input type="hidden" id="cr-source-id" value="">
+            <input type="hidden" id="cr-target-id" value="">
+            <p class="error-msg" id="cr-form-error" style="display:none;"></p>
+            <div style="display:flex;gap:12px;margin-top:8px;">
+                <button class="btn btn-primary" onclick="submitCreateRelation()">💾 保存</button>
+                <button class="btn btn-outline" onclick="closeCreateRelationModal()">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 知识图谱查找路径模态框 ==================== -->
+    <div id="find-path-modal" class="modal-overlay hidden">
+        <div class="modal-content" style="max-width:480px;padding:28px;">
+            <button class="modal-close" onclick="closeFindPathModal()">✕</button>
+            <h3 style="color:#0f172a;margin:0 0 6px;font-size:18px;">🛤️ 查找最短学习路径</h3>
+            <p style="color:#64748b;font-size:13px;margin:0 0 20px;">选择起点与终点知识点，计算图谱中的最短关联路径</p>
+            <div class="fp-field">
+                <label for="fp-source-input">起点节点</label>
+                <div style="position:relative;">
+                    <input type="text" class="fp-input" id="fp-source-input" autocomplete="off" placeholder="点击选择或输入关键词搜索起点..." onfocus="findPathSearch(this.value, 'fp-source-results', 'fp-source-id', 'fp-source-display')" oninput="findPathSearch(this.value, 'fp-source-results', 'fp-source-id', 'fp-source-display')">
+                    <input type="hidden" id="fp-source-id" value="">
+                    <div id="fp-source-display" class="fp-selected-badge"></div>
+                    <div id="fp-source-results" class="autocomplete-results" style="display:none;"></div>
+                </div>
+            </div>
+            <div class="fp-swap-row">
+                <button type="button" class="fp-swap-btn" onclick="swapFindPathNodes()">⇅ 交换起终点</button>
+            </div>
+            <div class="fp-field">
+                <label for="fp-target-input">终点节点</label>
+                <div style="position:relative;">
+                    <input type="text" class="fp-input" id="fp-target-input" autocomplete="off" placeholder="点击选择或输入关键词搜索终点..." onfocus="findPathSearch(this.value, 'fp-target-results', 'fp-target-id', 'fp-target-display')" oninput="findPathSearch(this.value, 'fp-target-results', 'fp-target-id', 'fp-target-display')">
+                    <input type="hidden" id="fp-target-id" value="">
+                    <div id="fp-target-display" class="fp-selected-badge"></div>
+                    <div id="fp-target-results" class="autocomplete-results" style="display:none;"></div>
+                </div>
+            </div>
+            <div id="fp-result" style="margin-top:16px;padding:12px 14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:14px;color:#334155;display:none;"></div>
+            <p class="error-msg" id="fp-error" style="display:none;margin-top:10px;"></p>
+            <div class="fp-actions">
+                <button class="btn btn-outline" onclick="closeFindPathModal()">取消</button>
+                <button class="btn btn-primary" onclick="submitFindPath()">🛤️ 查找路径</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== Admin Question Form Modal ==================== -->
+    <div id="admin-question-modal" class="modal-overlay hidden">
+        <div class="modal-content" style="max-width:800px;max-height:90vh;overflow-y:auto;">
+            <button class="modal-close" onclick="closeAdminQuestionForm()">✕</button>
+            <h3 id="admin-question-modal-title" style="color:#0f172a;margin-bottom:20px;">添加题目</h3>
+            <input type="hidden" id="aq-form-id" value="">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                <div class="form-group">
+                    <label>题目标题</label>
+                    <input type="text" id="aq-form-title" placeholder="例如: 两数之和">
+                </div>
+                <div class="form-group">
+                    <label>编程语言</label>
+                    <select id="aq-form-language">
+                        <option value="java">Java</option>
+                        <option value="python">Python</option>
+                        <option value="javascript">JavaScript</option>
+                        <option value="cpp">C++</option>
+                        <option value="c">C</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>难度（英文）</label>
+                    <select id="aq-form-difficulty">
+                        <option value="EASY">EASY</option>
+                        <option value="MEDIUM">MEDIUM</option>
+                        <option value="HARD">HARD</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>难度（中文）</label>
+                    <select id="aq-form-difficulty-cn">
+                        <option value="简单">简单</option>
+                        <option value="中等">中等</option>
+                        <option value="困难">困难</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>分类</label>
+                    <input type="text" id="aq-form-category" placeholder="例如: 数组">
+                </div>
+                <div class="form-group">
+                    <label>标签（逗号分隔）</label>
+                    <input type="text" id="aq-form-tags" placeholder="例如: 数组,哈希表">
+                </div>
+                <div class="form-group">
+                    <label>题目类型</label>
+                    <select id="aq-form-problem-type">
+                        <option value="CODE_COMPLETION">补全代码</option>
+                        <option value="OUTPUT_PREDICTION">输出预测</option>
+                        <option value="DEBUG">调试找错</option>
+                        <option value="FILL_BLANK">填空题</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>关联知识点ID（逗号分隔）</label>
+                    <input type="text" id="aq-form-knowledge-ids" placeholder="可选">
+                </div>
+            </div>
+            <div class="form-group" style="margin-top:12px;">
+                <label>题目描述（Markdown 格式）</label>
+                <textarea id="aq-form-description" rows="6" placeholder="包括输入输出说明、示例、约束等..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>代码模板</label>
+                <textarea id="aq-form-template-code" rows="6" placeholder="学生初始看到的代码模板..." style="font-family:monospace;"></textarea>
+            </div>
+            <div class="form-group">
+                <label>参考答案</label>
+                <textarea id="aq-form-answer-code" rows="6" placeholder="完整的参考答案代码..." style="font-family:monospace;"></textarea>
+            </div>
+            <div class="form-group">
+                <label>测试用例（JSON 格式）</label>
+                <textarea id="aq-form-test-cases" rows="4" placeholder='[{"name":"示例1","input":"输入","expected":"期望输出"}]' style="font-family:monospace;"></textarea>
+            </div>
+            <div class="form-group">
+                <label>提示（AI 解题思路）</label>
+                <textarea id="aq-form-hints" rows="3" placeholder="可选：给学生的解题提示..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>详细题解</label>
+                <textarea id="aq-form-explanation" rows="4" placeholder="可选：完整的题目解析..."></textarea>
+            </div>
+            <p class="error-msg" id="aq-form-error" style="display:none;"></p>
+            <div style="display:flex;gap:12px;margin-top:16px;">
+                <button class="btn btn-primary" onclick="submitAdminQuestionForm()">💾 保存题目</button>
+                <button class="btn btn-outline" onclick="closeAdminQuestionForm()">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== Profile Modal (个人中心) ==================== -->
+    <div id="profile-modal" class="modal-overlay hidden">
+        <div class="modal-content profile-modal-card">
+            <button class="modal-close" onclick="closeProfileModal()">✕</button>
+            <div class="profile-hero">
+                <div class="profile-avatar-lg" id="profile-avatar-initial">U</div>
+                <div style="min-width:0;flex:1;">
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                        <h3 id="profile-username" style="margin:0;font-size:18px;color:#0f172a;">-</h3>
+                        <span id="profile-role-badge" class="profile-role-pill">学生</span>
+                    </div>
+                    <div id="profile-email-display" style="font-size:13px;color:#64748b;margin-top:4px;">未设置邮箱</div>
+                </div>
+            </div>
+            <div class="profile-stats-row">
+                <div class="profile-stat-box">
+                    <div class="profile-stat-num" id="profile-stat-total">0</div>
+                    <div class="profile-stat-label">总提交</div>
+                </div>
+                <div class="profile-stat-box">
+                    <div class="profile-stat-num" style="color:#16a34a;" id="profile-stat-pass">0</div>
+                    <div class="profile-stat-label">已通过</div>
+                </div>
+                <div class="profile-stat-box">
+                    <div class="profile-stat-num" style="color:#6366f1;" id="profile-stat-mastery">0%</div>
+                    <div class="profile-stat-label">掌握度</div>
+                </div>
+            </div>
+            <div class="profile-form-section">
+                <h4 style="margin:0 0 12px;font-size:14px;color:#334155;">联系方式</h4>
+                <div class="fp-field" style="margin-bottom:0;">
+                    <label for="profile-email-input">邮箱地址</label>
+                    <input type="email" class="fp-input" id="profile-email-input" placeholder="输入邮箱地址">
+                </div>
+                <p class="error-msg" id="profile-error" style="display:none;margin-top:10px;"></p>
+                <div class="fp-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeProfileModal()">关闭</button>
+                    <button type="button" class="btn btn-primary" id="profile-save-btn" onclick="submitProfileUpdate()">保存邮箱</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== Zhima Floating Agent (Trae-style) ==================== -->
+    <div id="zhima-agent-root" class="hidden">
+        <div id="zhima-agent-fab" title="点击打开智码 Agent，按住可拖动位置">
+            <span class="zhima-fab-icon">✨</span>
+            <span class="zhima-fab-label">智码 Agent</span>
+        </div>
+        <div id="zhima-agent-panel" class="hidden">
+            <div id="zhima-agent-header" title="按住标题栏可拖动">
+                <div class="zhima-header-left">
+                    <span class="zhima-agent-badge-icon">✦</span>
+                    <div>
+                        <div class="zhima-agent-title">智码 Agent</div>
+                        <div id="zhima-agent-context" class="zhima-agent-context">就绪</div>
+                    </div>
+                </div>
+                <div class="zhima-header-actions">
+                    <button type="button" class="zhima-icon-btn" onclick="resetZhimaAgentPosition()" title="重置位置" aria-label="重置位置">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    </button>
+                    <button type="button" class="zhima-icon-btn" onclick="clearZhimaAgentMessages()" title="清空会话" aria-label="清空会话">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                    </button>
+                    <button type="button" class="zhima-icon-btn" onclick="toggleZhimaAgent(false)" title="收起" aria-label="收起">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="zhima-quick-chips">
+                <button type="button" class="zhima-chip" onclick="zhimaQuickAction('explain')">解释代码</button>
+                <button type="button" class="zhima-chip" onclick="zhimaQuickAction('debug')">排查思路</button>
+                <button type="button" class="zhima-chip" onclick="zhimaQuickAction('next')">学习建议</button>
+                <button type="button" class="zhima-chip" onclick="zhimaQuickAction('shortcuts')">快捷补全</button>
+            </div>
+            <div id="zhima-agent-messages"></div>
+            <div class="zhima-input-bar">
+                <textarea id="zhima-agent-input" rows="1" placeholder="问智码 Agent 任何问题... (Enter 发送)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendZhimaAgentMessage();}"></textarea>
+                <button type="button" class="btn btn-primary btn-sm" id="zhima-agent-send" onclick="sendZhimaAgentMessage()">发送</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CodeMirror JS (local) -->
+    <script src="codemirror/lib/codemirror.js"></script>
+    <script src="codemirror/mode/clike/clike.js"></script>
+    <script src="codemirror/mode/python/python.js"></script>
+    <script src="codemirror/mode/javascript/javascript.js"></script>
+    <script src="codemirror/mode/go/go.js"></script>
+    <script src="codemirror/addon/mode/simple.js"></script>
+    <script src="codemirror/mode/rust/rust.js"></script>
+    <script src="codemirror/addon/edit/closebrackets.js"></script>
+    <script src="codemirror/addon/edit/matchbrackets.js"></script>
+    <script src="codemirror/addon/selection/active-line.js"></script>
+    <script src="codemirror/addon/hint/show-hint.js"></script>
+    <script src="./vendor/d3.v7.min.js"></script>
+    
+    <script src="./app.js?v=20261205_60"></script></script>
+</body>
+</html>
