@@ -35,6 +35,10 @@
 | :---: | :---: |
 | ![分屏做题与判题](docs/screenshots/judge.png) | ![错题与收藏复习中心](docs/screenshots/wrong-book.png) |
 
+| AI 多轮上下文记忆 | |
+| :---: | :---: |
+| ![AI 多轮上下文记忆](docs/screenshots/chat-memory.png) | |
+
 ## 快速开始
 
 ### 1. 环境要求
